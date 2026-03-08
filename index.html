@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kitap Durağı</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <section class="navbar1">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg ">
+                <div class="container-fluid">
+                    <a onclick="siteyukle()" class="navbar-brand bas text-white" href="#">Kitap Durağı</a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+                        aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse d-flex justify-content-center navbar1-elemanlar"
+                        id="navbarNavAltMarkup">
+                        <div class="navbar-nav">
+                            <a class="nav-link active text-white" href="#anasayfa">Ana Sayfa</a>
+                            <a class="nav-link active text-white" href="#hakkimizda">Hakkımızda</a>
+                            <a class="nav-link active text-white" href="#ürünlerimiz">Ürünlerimiz</a>
+                            <a class="nav-link active text-white" href="#iletisim">İletişim</a>
+                        </div>
+                        <i  class="fa-solid fa-user text-white ps-4"></i>
+                        <label onclick="modalAc()" class="text-white giris-yazi giris-icon">Giriş Yap/Kayıt Ol</label>
+                        <i onclick="sepetModalAc()" class="fa-solid fa-cart-shopping text-white sepet-icon"
+                            title="Sepet"></i>
+                        <label class="text-white sepet-sayac" id="sepet-yazi">0</label>
+                        <i onclick="favori()" class="fa-solid fa-heart text-white kalp-icon" title="Favoriler"></i>
+                        <label class="text-white favori-sayac ps-2" id="favori-yazi">0</label>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </section>
+    <section class="hero" id="anasayfa">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 hero-text">
+                    <h1>Kitap Durağı</h1>
+                    <p>Öne Çıkan Kitaplar</p>
+                </div>
+                <div class="col-md-6">
+                    <div id="bookSlider" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner text-center">
+                            <div class="carousel-item active">
+                                <img src="img/shopping.jpg" class="hero-img">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/sefiller.jpg" class="hero-img">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/simyaci.jpg" class="hero-img">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="hakkimizda" id="hakkimizda">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-12">
+                    <h2>Hakkımızda</h2>
+                </div>
+                <div class="col-6 pt-4">
+                    <p>Kitap Durağı, okuma tutkusunu herkes için erişilebilir hale getirmek amacıyla kurulmuştur.
+                        Uygun fiyatlı ve kaliteli kitapları okurlarla buluşturmayı hedefliyoruz.
+
+                        Roman, klasik, tarih ve kişisel gelişim alanlarında yüzlerce kitabı sizlerle buluşturuyoruz.
+                        Güvenli alışveriş, hızlı iletişim ve müşteri memnuniyeti önceliğimizdir.</p>
+                </div>
+                <div class="col-6 pt-3">
+                    <img class="hakkimizda-görsel" src="img/hakkimizda.jpg" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="ürünler">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="pt-5" id="ürünlerimiz" style="font-weight:bold ;">Kitaplar</h2><br>
+                </div>
+                <div class="col-12">
+                    <div class="dropdown">
+                        <button id="kategori-buton" class="btn btn-secondary dropdown-toggle kategori-buton" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Kategoriler
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item ürün" href="#ürünler" onclick="filtre('hepsi')">Tümü</a></li>
+                            <li><a class="dropdown-item ürün" href="#ürünler" onclick="filtre('tarih')" >Tarih</a></li>
+                            <li><a class="dropdown-item ürün" href="#ürünler" onclick="filtre('roman')">Roman</a></li>
+                            <li><a class="dropdown-item ürün" href="#ürünler" onclick="filtre('bilim')">Bilim Kurgu</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-3 mt-5 roman">
+                    <div onclick=" sefillerDetay()" class="card roman" style="width: 18rem;">
+                        <img src="img/sefiller.jpg" class="card-img-top pt-3" alt="sefiller">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">Sefiller</h5>
+                            <h6 class="card-title text-center">Yazar: Victor Hugo</h6>
+                            <span
+                                class="d-block g-color-primary g-font-size-22 g-font-weight-500 text-center pt-3 ücret">100,00
+                                ₺</span>
+                            <div class="d-flex justify-content-center pt-2 pb-1 ">
+                                <i onclick="sepeteEkle('Sefiller 100,00₺')"
+                                    class="fa-solid fa-cart-shopping pt-3 me-2 sepet-icon-card"
+                                    title="Sepete Ekle "></i>
+                                <i onclick="favoriEkle()" class="fa-solid fa-heart ps-1 pt-3 kalp-icon-card" title="Favoriye Ekle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3 mt-5 roman">
+                    <div class="card roman" style="width: 18rem;">
+                        <img src="img/shopping.jpg" class="card-img-top pt-3 suc ms-5" alt="suç ve ceza">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">Suç ve Ceza</h5>
+                            <h6 class="card-title text-center">Yazar: Dostoyevski</h6>
+                            <span
+                                class="d-block g-color-primary g-font-size-22 g-font-weight-500 text-center pt-3 ücret">220,00
+                                ₺</span>
+                            <div class="d-flex justify-content-center pt-2 ">
+                                <i onclick="sepeteEkle('Suç ve Ceza 220,00₺')"
+                                    class="fa-solid fa-cart-shopping pt-3 me-2 sepet-icon-card" title="Sepete Ekle"></i>
+                                <i onclick="favoriEkle()" class="fa-solid fa-heart ps-1 pt-3 kalp-icon-card" title="Favoriye Ekle"></i>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3 mt-5 roman">
+                    <div class="card roman" style="width: 18rem;">
+                        <img src="img/simyaci.jpg" class="card-img-top ms-5" style="width: 205px ; height: auto;"
+                            alt="suç ve ceza">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">Simyacı</h5>
+                            <h6 class="card-title text-center">Yazar: Paulo Coelho</h6>
+                            <span
+                                class="d-block g-color-primary g-font-size-22 g-font-weight-500 text-center pt-3 ücret">200,00
+                                ₺</span>
+                            <div class="d-flex justify-content-center pt-2 ">
+                                <i onclick="sepeteEkle('Simyacı 200,00₺')"
+                                    class="fa-solid fa-cart-shopping pt-3 me-2 sepet-icon-card" title="Sepete Ekle"></i>
+                                <i onclick="favoriEkle()" class="fa-solid fa-heart ps-1 pt-3 kalp-icon-card" title="Favoriye Ekle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3 mt-5 bilim">
+                    <div class="card bilim" style="width: 18rem;">
+                        <img src="img/1984.jpg" class="card-img-top ms-5 mt-3" style="width: 200px ; height: auto;"
+                            alt="suç ve ceza">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">1984</h5>
+                            <h6 class="card-title text-center">Yazar: George Orwell</h6>
+                            <span
+                                class="d-block g-color-primary g-font-size-22 g-font-weight-500 text-center  ücret">101,25
+                                ₺</span>
+                            <div class="d-flex justify-content-center pt-2 pb-1 ">
+                                <i onclick="sepeteEkle('1984 101,25₺')"
+                                    class="fa-solid fa-cart-shopping pt-3 me-2 sepet-icon-card" title="Sepete Ekle"></i>
+                                <i onclick="favoriEkle()" class="fa-solid fa-heart ps-1 pt-3 kalp-icon-card" title="Favoriye Ekle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3 mt-5 bilim">
+                    <div class="card bilim" style="width: 18rem;">
+                        <img src="img/bilim1.jpg" class="card-img-top pt-3 suc ms-5" alt="suç ve ceza">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">Silo</h5>
+                            <h6 class="card-title text-center">Yazar: Hugh Howey</h6>
+                            <span
+                                class="d-block g-color-primary g-font-size-22 g-font-weight-500 text-center pt-2 ücret">220,00
+                                ₺</span>
+                            <div class="d-flex justify-content-center pt-3 ">
+                                <i onclick="sepeteEkle('Silo 220,00₺')"
+                                    class="fa-solid fa-cart-shopping pt-3 me-2 sepet-icon-card" title="Sepete Ekle"></i>
+                                <i onclick="favoriEkle()" class="fa-solid fa-heart ps-1 pt-3 kalp-icon-card" title="Favoriye Ekle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3 mt-5 tarih mb-5">
+                    <div class="card tarih" style="width: 18rem;">
+                        <img src="img/abdül.jpg" class="card-img-top pt-3 ms-3" style="width: 250px; height: 350px;"
+                            alt="suç ve ceza">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">2. Abdülhamid</h5>
+                            <h6 class="card-title text-center">Yazar: Yavuz Bahadıroğlu</h6>
+                            <span
+                                class="d-block g-color-primary g-font-size-22 g-font-weight-500 text-center pt-2 ücret">150,00
+                                ₺</span>
+                            <div class="d-flex justify-content-center pt-2">
+                                <i onclick="sepeteEkle('2. Abdülhamid 150,00₺')"
+                                    class="fa-solid fa-cart-shopping pt-3 me-2 sepet-icon-card" title="Sepete Ekle"></i>
+                                <i onclick="favoriEkle()" class="fa-solid fa-heart ps-1 pt-3 kalp-icon-card" title="Favoriye Ekle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3 mt-5 bilim">
+                    <div class="card bilim" style="width: 18rem;">
+                        <img src="img/bilim2.jpg" class="card-img-top pt-3 ms-3" style="width: 250px; height: 350px;"
+                            alt="suç ve ceza">
+                        <div class="card-body">
+                            <h5 class="card-title text-center">Kent</h5>
+                            <h6 class="card-title text-center">Yazar: Hugh Howey</h6>
+                            <span
+                                class="d-block g-color-primary g-font-size-22 g-font-weight-500 text-center pt-2 ücret">175,00
+                                ₺</span>
+                            <div class="d-flex justify-content-center pt-2 ">
+                                <i onclick="sepeteEkle('Kent 175,00₺')"
+                                    class="fa-solid fa-cart-shopping pt-3 me-2 sepet-icon-card" title="Sepete Ekle"></i>
+                                <i onclick="favoriEkle()" class="fa-solid fa-heart ps-1 pt-3 kalp-icon-card" title="Favoriye Ekle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-3 mt-5 tarih">
+                    <div class="card tarih" style="width: 18rem;">
+                        <img src="img/selah.jpg" class="card-img-top pt-3 ms-3" style="width: 250px; height: 310px;"
+                            alt="suç ve ceza">
+                        <div class="card-body">
+                            <h5 class="card-title text-center pt-3">Selahaddin Eyyubi</h5>
+                            <h6 class="card-title text-center">Yazar: Yavuz Bahadıroğlu</h6>
+                            <span
+                                class="d-block g-color-primary g-font-size-22 g-font-weight-500 text-center pt-4 ücret">175,00
+                                ₺</span>
+                            <div class="d-flex justify-content-center pt-3 ">
+                                <i onclick="sepeteEkle('Selahaddin Eyyubi 175,00₺')"
+                                    class="fa-solid fa-cart-shopping pt-3 me-2 sepet-icon-card"></i>
+                                <i class="fa-solid fa-heart ps-1 pt-3 kalp-icon-card" onclick="favoriEkle()" title="Favoriye Ekle"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="iletisim" id="iletisim">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-12 ">
+                    <h2 style="font-weight: bold;">İletişim</h2>
+                </div>
+                <div class="col-12 mt-2">
+                    <p>Her türlü soru, görüş, öneri ve bilgi alımı için bizimle iletişime geçebilirsiniz.</p>
+                </div>
+                <div class="col-4 mt-5">
+                    <h5>ADRES</h5>
+                    <p>Kitap Durağı Kitabevi</p>
+                    <p>Alavardı Mah. Ulubat Sok. <br>Konya/Meram</p>
+                </div>
+                <div class="col-4 mt-5">
+                    <h5>Çalışma Saatleri</h5>
+                    <p>Pazartesi-Cuma: 08:00 - 18:00 <br>
+                        Cumartesi ve Pazar: Kapalı</p>
+                </div>
+                <div class="col-4 mt-5">
+                    <h5>İletişim Tel/Eposta</h5>
+                    <div class="d-flex justify-content-center">
+                        <p>Tel: </p>
+                        <p style="color: #6aaf08;"> 0 512 345 6789</p>
+                    </div>
+                    <div class="d-flex justify-content-center">
+                        <p>Email: </p>
+                        <p style="color: #6aaf08;">kitapduragi@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12 mt-5">
+                    <h4>İletişim Formu</h4>
+                </div>
+                <div class="col-6 mt-3">
+                    <input name="TextBox1" type="text" id="TextBox1" class="form-control" placeholder="Ad Soyad"
+                        aria-invalid="false">
+                </div>
+                <div class="col-6 mt-3">
+                    <input name="TextBox2" type="tel" id="TextBox2" class="form-control" placeholder="Telefon"
+                        aria-invalid="false">
+                </div>
+                <div class="col-12 mt-4">
+                    <textarea name="TextBox3" rows="4" cols="20" id="TextBox3" class="form-control" placeholder="Mesaj"
+                        aria-invalid="false"></textarea>
+                </div>
+                <div class="col-12">
+                    <input onclick="gonder()" type="button" name="Button1" value="Gönder" id="Button1"
+                        class="btn btn-custom btn-lg mt-4" style="background-color: #6aaf08; color: #fff;">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="en-asagi mt-5 p-4">
+        <p style="color: #fff;" class="text-center pt-3">© 2026 www.kitapduragi.com. Web Tasarım ve Programlama Nedim
+            Furkan Küçükabaz</p>
+    </section>
+
+    <section class="giris-kayit">
+        <div id="girisModal" class="modal-kaplama">
+            <div class="modal-kutu">
+                <div class="modal-baslik">
+                    <h3 class="baslik-yazi">Hoş Geldiniz</h3>
+                    <i onclick="modalKapat()" class="fa-solid fa-x kapat-buton" style="font-size: 22px;"></i>
+                </div>
+
+                <div class="modal-sekmeler">
+                    <button onclick="tabDegistir('giris')" id="girisTab" class="sekme-buton sekme-aktif">Giriş
+                        Yap</button>
+                    <button onclick="tabDegistir('kayit')" id="kayitTab" class="sekme-buton">Kayıt Ol</button>
+                </div>
+                <div id="girisForm" class="form-kutu">
+                    <div class="form-alan">
+                        <label class="form-etiket">E-posta</label>
+                        <input type="email" id="girisEmail" placeholder="ornek@email.com" class="form-girdi" />
+                    </div>
+                    <div class="form-alan">
+                        <label class="form-etiket">Şifre</label>
+                        <input type="password" id="girisSifre" placeholder="••••••••" class="form-girdi" />
+                    </div>
+                    <div class="sifremi-unuttum">
+                        <a href="#" class="unutma-link">Şifremi Unuttum?</a>
+                    </div>
+                    <button onclick="girisYap()" class="gonder-buton">Giriş Yap</button>
+                </div>
+                <div id="kayitForm" class="form-kutu" style="display: none;">
+                    <div class="form-alan">
+                        <label class="form-etiket">Ad Soyad</label>
+                        <input type="text" id="kayitAdSoyad" placeholder="Adınız Soyadınız" class="form-girdi" />
+                    </div>
+                    <div class="form-alan">
+                        <label class="form-etiket">E-posta</label>
+                        <input type="email" id="kayitEmail" placeholder="ornek@email.com" class="form-girdi" />
+                    </div>
+                    <div class="form-alan">
+                        <label class="form-etiket">Şifre</label>
+                        <input type="password" id="kayitSifre" placeholder="••••••••" class="form-girdi" />
+                    </div>
+                    <div class="form-alan">
+                        <label class="form-etiket">Şifre Tekrar</label>
+                        <input type="password" id="kayitSifreTekrar" placeholder="••••••••" class="form-girdi" />
+                    </div>
+                    <button onclick="kayitOl()" class="gonder-buton">Kayıt Ol</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="sepet">
+        <div id="sepetModal" class="modal-kaplama">
+            <div class="sepet-modal-kutu">
+                <div class="modal-baslik">
+                    <h3 class="baslik-yazi">Sepetim</h3>
+                    <i onclick="sepetModalKapat()" class="fa-solid fa-x kapat-buton" style="font-size: 22px;"></i>
+                </div>
+                <div class="sepet-icerik">
+                    <div id="sepet-bos" class="sepet-bos-mesaj">
+                        <i class="fa-solid fa-cart-shopping" style="font-size: 60px; color: #ccc;"></i>
+                        <p>Sepetiniz boş</p>
+                    </div>
+                    <div id="sepet-dolu" class="sepet-liste" style="display: none;">
+                    </div>
+                </div>
+                <div class="sepet-alt">
+                    <div class="sepet-toplam">
+                        <span class="toplam-yazi">Toplam:</span>
+                        <span class="toplam-fiyat" id="toplam-fiyat">0,00 ₺</span>
+                    </div>
+                    <div class="sepet-butonlar">
+                        <button onclick="sepetiTemizle()" class="temizle-buton">Sepeti Temizle</button>
+                        <button onclick="siparisVer()" class="siparis-buton">Sipariş Ver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+
+
+</html>
